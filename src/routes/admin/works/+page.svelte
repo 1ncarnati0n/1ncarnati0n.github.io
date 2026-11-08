@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { invalidateAll } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
+	import { untrack } from 'svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -83,6 +85,12 @@
 			body: work.body,
 		};
 	}
+
+	// /works/<slug>의 "편집" 버튼이 ?slug=로 넘겨준 작업을 바로 연다
+	untrack(() => {
+		const slug = page.url.searchParams.get('slug');
+		if (slug) open(slug);
+	});
 
 	// 브라우저에서 WebP로 다시 인코딩하고 폭을 줄인다. GIF(애니메이션)는 그대로 둔다
 	async function toWebp(file: File): Promise<File> {

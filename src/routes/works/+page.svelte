@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { dev } from '$app/environment';
 	import { resolve } from '$app/paths';
 	import type { PageData } from './$types';
 
@@ -11,7 +12,13 @@
 </svelte:head>
 
 <section class="mx-auto max-w-5xl">
-	<h1>Works</h1>
+	<div class="flex items-baseline justify-between">
+		<h1>Works</h1>
+		{#if dev}
+			<!-- 개발 모드(pnpm dev)에서만 보임. 정적 빌드에는 편집기가 없다 -->
+			<a href={resolve('/admin/works')} class="btn btn-sm">+ 새 프로젝트</a>
+		{/if}
+	</div>
 
 	{#if data.works.length === 0}
 		<p class="mt-6 font-sans">아직 공개 project가 없습니다.</p>

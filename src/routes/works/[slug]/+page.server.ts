@@ -10,6 +10,7 @@ export const load: PageServerLoad = async ({ params }) => {
 	if (!work) error(404, 'Work not found');
 
 	return {
+		slug: work.slug,
 		work: {
 			title: work.title,
 			description: work.description,
