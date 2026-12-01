@@ -584,9 +584,9 @@ html.dark:has(.qz) {
   .qz :is(h1, h2, h3, h4, h5, h6) {
     font-family: var(--headerFont);
     color: var(--dark);
-    font-weight: 700;
-    line-height: normal;
-    letter-spacing: normal;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
   }
 
   /* ─── 브레드크럼 / 제목 / 메타 ─── */
@@ -633,10 +633,11 @@ html.dark:has(.qz) {
   }
 
   .qz-center .qz-meta {
-    margin: 0 0 1em;
-    font-size: 0.85rem;
+    margin: 0.25rem 0 1em;
+    font-family: var(--headerFont);
+    font-size: 12px;
     line-height: 1.6rem;
-    color: var(--gray);
+    color: var(--color-muted);
   }
   .qz-meta > *:not(:last-child) {
     margin-right: 12px;
@@ -659,18 +660,19 @@ html.dark:has(.qz) {
 
   /* ─── 본문 (base.scss) ─── */
   .qz-article strong {
-    font-weight: 900;
+    font-weight: 600;
     color: var(--dark);
   }
   .qz-article a {
-    font-weight: 600;
+    font-weight: 500;
     color: var(--secondary);
-    text-decoration: none;
-    transition: color 0.2s ease;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 120ms;
   }
   .qz-article a:hover {
-    color: var(--dark);
-    text-decoration: underline;
+    text-decoration-color: currentColor;
   }
   .qz-article :is(h1, h2, h3, h4, h5, h6) > a {
     color: inherit;
@@ -678,7 +680,7 @@ html.dark:has(.qz) {
     background: transparent;
   }
   .qz-article :is(h1, h2, h3, h4, h5, h6) > a:hover {
-    text-decoration: none;
+    text-decoration-color: transparent;
   }
   .qz-article h1 { font-size: 1.75rem; margin: 2.25rem 0 1rem; }
   .qz-article h2 { font-size: 1.4rem; margin: 1.9rem 0 1rem; }
@@ -699,23 +701,23 @@ html.dark:has(.qz) {
     margin-top: 0;
     margin-bottom: 0;
   }
+  .qz-article input[type="checkbox"] {
+    accent-color: var(--dark);
+    width: 14px;
+    height: 14px;
+    margin-right: 6px;
+    vertical-align: -2px;
+  }
   .qz-article li:has(> input[type="checkbox"]) {
     list-style-type: none;
     padding-left: 0;
   }
   .qz-article li:has(> input[type="checkbox"]:checked) {
     text-decoration: line-through;
-    text-decoration-color: var(--gray);
-    color: var(--gray);
+    text-decoration-color: var(--color-muted);
+    color: var(--color-muted);
   }
 
-  .qz-article .obsidian-wikilink {
-    background-color: var(--highlight);
-    padding: 0 0.1rem;
-    border-radius: 5px;
-    line-height: 1.4rem;
-    text-decoration: none;
-  }
   .qz-article .obsidian-wikilink-external::after {
     content: " ↗";
     font-size: 0.9em;
@@ -733,22 +735,24 @@ html.dark:has(.qz) {
 
   .qz-article blockquote {
     margin: 1rem 0;
-    border-left: 3px solid var(--dark);
+    border-left: 2px solid var(--color-line-strong);
     padding-left: 1rem;
   }
+  .qz-article blockquote p { color: var(--color-secondary); }
 
   .qz-article hr {
     width: 100%;
     margin: 2rem auto;
     height: 1px;
     border: none;
-    background-color: var(--gray);
+    background-color: var(--color-line);
   }
 
   .qz-article img,
   .qz-article .obsidian-embed-image {
     max-width: 100%;
-    border-radius: 9px;
+    border-radius: 8px;
+    border: 1px solid var(--color-line);
     margin: 1rem 0;
   }
 
@@ -762,9 +766,9 @@ html.dark:has(.qz) {
     font-size: 1rem;
     padding: 0;
     margin: 1rem 0;
-    border-radius: 9px;
+    border-radius: 8px;
     overflow-x: auto;
-    border: 1px solid var(--gray);
+    border: 1px solid var(--color-line);
     background-color: var(--color-code);
   }
   .qz-article pre > code {
@@ -785,13 +789,13 @@ html.dark:has(.qz) {
     color: var(--shiki-dark);
   }
   .qz-article pre > code > [data-line] {
-    padding: 0 0.25rem;
+    padding: 0 0.75rem 0 0.25rem;
     box-sizing: border-box;
-    border-left: 3px solid transparent;
+    border-left: 2px solid transparent;
   }
   .qz-article pre > code > [data-line][data-highlighted-line] {
-    background-color: var(--highlight);
-    border-left: 3px solid var(--dark);
+    background-color: var(--color-active);
+    border-left: 2px solid var(--dark);
   }
   .qz-article pre > code > [data-line]::before {
     content: counter(line);
@@ -800,7 +804,7 @@ html.dark:has(.qz) {
     margin-right: 1rem;
     display: inline-block;
     text-align: right;
-    color: rgba(115, 138, 148, 0.6);
+    color: var(--color-muted);
   }
   .qz-article pre > code[data-line-numbers-max-digits="2"] > [data-line]::before { width: 2rem; }
   .qz-article pre > code[data-line-numbers-max-digits="3"] > [data-line]::before { width: 3rem; }
@@ -808,35 +812,46 @@ html.dark:has(.qz) {
     font-size: 0.9em;
     color: var(--dark);
     font-family: var(--codeFont);
-    border-radius: 5px;
-    padding: 0.1rem 0.2rem;
-    background: var(--lightgray);
+    border-radius: 4px;
+    padding: 0.05rem 0.3rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-code);
   }
 
   .qz-article table {
-    margin: 1rem;
-    border-collapse: collapse;
+    margin: 1rem 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 14px;
   }
   .qz-article th {
     text-align: left;
-    padding: 0.4rem 0.7rem;
-    border-bottom: 1px solid var(--dark);
-    line-height: 2rem;
+    padding: 0 0.75rem;
+    height: 2.25rem;
+    font-family: var(--headerFont);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-secondary);
+    background: var(--color-code);
+    border-bottom: 1px solid var(--color-line);
   }
   .qz-article td {
     font-family: var(--codeFont);
-    padding: 0.2rem 0.7rem;
+    padding: 0.35rem 0.75rem;
     min-width: 75px;
-    line-height: 2rem;
+    line-height: 1.6rem;
+    border-bottom: 1px solid var(--color-line);
   }
   .qz-article tr {
     font-family: var(--codeFont);
     color: var(--darkgray);
-    border-bottom: 1px solid var(--gray);
+    transition: background-color 120ms;
   }
-  .qz-article tr:last-child {
-    border-bottom: none;
-  }
+  .qz-article tbody tr:hover { background: var(--color-hover); }
+  .qz-article tr:last-child td { border-bottom: none; }
 
   /* callouts.scss (아이콘 제외) */
   .qz-article .obsidian-callout {
@@ -846,13 +861,15 @@ html.dark:has(.qz) {
     margin: 1rem 0;
     border: 1px solid var(--border);
     background-color: var(--bg);
-    border-radius: 5px;
-    padding: 0 1rem;
+    border-radius: 8px;
+    padding: 0 1rem 0.25rem;
   }
   .qz-article .obsidian-callout-title {
     display: flex;
-    gap: 5px;
-    padding: 1rem 0;
+    gap: 6px;
+    padding: 0.75rem 0 0.25rem;
+    font-family: var(--headerFont);
+    font-size: 13px;
     color: var(--color);
     font-weight: 600;
   }
@@ -863,13 +880,14 @@ html.dark:has(.qz) {
   .qz-article .obsidian-callout[data-callout="warning"] { --color: var(--color-orange); --bg: color-mix(in srgb, var(--color) 6%, transparent); }
   .qz-article .obsidian-callout:is([data-callout="failure"], [data-callout="danger"], [data-callout="bug"]) { --color: var(--color-bad); --bg: color-mix(in srgb, var(--color) 6%, transparent); }
   .qz-article .obsidian-callout[data-callout="example"] { --color: var(--color-violet); --bg: color-mix(in srgb, var(--color) 6%, transparent); }
-  .qz-article .obsidian-callout[data-callout="quote"] { --color: var(--gray); --border: var(--darkgray); }
+  .qz-article .obsidian-callout[data-callout="quote"] { --color: var(--color-secondary); --border: var(--color-line); --bg: var(--color-code); }
 
   .qz-article .obsidian-embed-card {
     margin: 1rem 0;
     padding: 0 1rem;
-    border: 1px solid var(--lightgray);
-    border-radius: 5px;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    background: var(--lightgray);
   }
   .qz-article .obsidian-embed-card-link {
     display: inline-block;
@@ -1030,14 +1048,18 @@ html.dark:has(.qz) {
     margin: 0.5rem 0;
   }
   .qz-backlinks a {
+    display: block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    transition: background-color 120ms, color 120ms;
     font-size: 13px;
     font-weight: 500;
     color: var(--color-secondary);
     line-height: 1.6rem;
   }
   .qz-backlinks a:hover {
+    background: var(--color-hover);
     color: var(--dark);
-    text-decoration: underline;
   }
 
   .qz-graph svg {
@@ -1056,28 +1078,33 @@ html.dark:has(.qz) {
     padding-left: 0;
   }
   .qz-list > li {
-    margin-bottom: 1em;
+    border-top: 1px solid var(--color-line);
+  }
+  .qz-list > li:last-child {
+    border-bottom: 1px solid var(--color-line);
   }
   .qz-list .qz-section {
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+    transition: background-color 120ms;
     display: grid;
     grid-template-columns: fit-content(8em) 3fr 1fr;
     align-items: baseline;
   }
+  .qz-list .qz-section:hover { background: var(--color-hover); }
   .qz-center .qz-section-meta {
     margin: 0 1em 0 0;
-    font-size: 0.9rem;
-    opacity: 0.8;
+    font-family: var(--headerFont);
+    font-size: 12px;
+    color: var(--color-muted);
   }
   .qz-list .qz-section h3 {
     margin: 0;
-    font-size: 1.12rem;
+    font-size: 15px;
   }
   .qz-list .qz-section h3 a {
     color: var(--dark);
-    font-weight: 700;
-  }
-  .qz-list .qz-section h3 a:hover {
-    text-decoration: underline;
+    font-weight: 500;
   }
   .qz-list .qz-tags {
     margin: 0;
