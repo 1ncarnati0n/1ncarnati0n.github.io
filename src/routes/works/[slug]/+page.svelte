@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { dev } from '$app/environment';
-	import { resolve } from '$app/paths';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -17,9 +15,6 @@
 	{/if}
 	<div class="flex items-baseline justify-between gap-4">
 		<h1 class="font-bold">{data.work.title}</h1>
-		{#if dev}
-			<a href="{resolve('/admin/works')}?slug={encodeURIComponent(data.slug)}" class="btn btn-sm shrink-0">편집</a>
-		{/if}
 	</div>
 	<p>{data.work.description}</p>
 	<div class="mt-3 flex flex-wrap gap-2 text-xs">

@@ -32,7 +32,7 @@
 
 	<!-- 상태 -->
 	<section>
-		<p class="text-xs text-neutral-400 uppercase tracking-widest mb-6">States</p>
+		<p class="text-xs text-muted uppercase tracking-widest mb-6">States</p>
 		<div class="flex gap-4 items-center flex-wrap">
 			<Button>Default</Button>
 			<Button disabled>Disabled</Button>
@@ -43,20 +43,20 @@
 
 	<!-- 실사용 예시 -->
 	<section>
-		<p class="text-xs text-neutral-400 uppercase tracking-widest mb-6">Use cases</p>
+		<p class="text-xs text-muted uppercase tracking-widest mb-6">Use cases</p>
 		<div class="space-y-6">
 			<!-- 404 패턴 -->
 			<div
-				class="p-8 border border-neutral-200 dark:border-neutral-800 rounded-lg text-center"
+				class="p-8 border border-foreground/15 rounded-lg text-center"
 			>
 				<p class="text-5xl font-medium mb-2">404</p>
-				<p class="text-neutral-500 text-sm mb-6">찾는 페이지가 없습니다.</p>
+				<p class="text-secondary text-sm mb-6">찾는 페이지가 없습니다.</p>
 				<Button href="/" size="lg">홈으로 돌아가기</Button>
 			</div>
 
 			<!-- 태그 필터 패턴 -->
-			<div class="p-8 border border-neutral-200 dark:border-neutral-800 rounded-lg">
-				<p class="text-sm text-neutral-500 mb-4">Filter by tag</p>
+			<div class="p-8 border border-foreground/15 rounded-lg">
+				<p class="text-sm text-secondary mb-4">Filter by tag</p>
 				<div class="flex gap-2 flex-wrap">
 					<Button size="sm">All</Button>
 					<Button size="sm">Rust</Button>
@@ -68,8 +68,8 @@
 			</div>
 
 			<!-- 외부 링크 패턴 -->
-			<div class="p-8 border border-neutral-200 dark:border-neutral-800 rounded-lg">
-				<p class="text-sm text-neutral-500 mb-4">External links</p>
+			<div class="p-8 border border-foreground/15 rounded-lg">
+				<p class="text-sm text-secondary mb-4">External links</p>
 				<div class="flex gap-4 flex-wrap">
 					<Button size="md" href="https://github.com" external>GitHub →</Button>
 				</div>

@@ -5,7 +5,7 @@
 
 <button
 	onclick={theme.toggle}
-	class="p-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+	class="p-2 rounded-lg hover:bg-foreground/5 transition-colors"
 	aria-label={$theme === 'light' ? '다크 모드로 전환' : '라이트 모드로 전환'}
 >
 	{#if $theme === 'light'}

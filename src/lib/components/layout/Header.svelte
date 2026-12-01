@@ -74,7 +74,7 @@
 <div
 	onclick={() => (menuOpen = false)}
 	class="fixed inset-0 z-40 flex flex-col items-center justify-center
-		bg-white/80 dark:bg-neutral-950/80
+		bg-background/80
 		transition-[opacity,visibility] duration-500 ease-in-out
 		{menuOpen ? 'visible opacity-100 backdrop-blur-md' : 'invisible opacity-0'}"
 >

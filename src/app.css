@@ -22,25 +22,44 @@
   /* 색상 — Tailwind의 색상 팔레트에서 주요 색상을 변수로 정의
    * 나중에 CSS에서 var(--color-primary) 이런 식으로 사용 가능
    */
-  --color-background: #f1eee6; /* TechBlog(Quartz) 배경 */
-  --color-foreground: #171717;
-  --color-primary: #1a1a1a;
-  --color-secondary: #666666;
-  --color-muted: #999999;
-  --color-border: #262624;
-  --color-surface: #fefefe;
-  --color-highlight: #ffff00;
-  --color-block: #eab9a6;
+  /* 팔레트 출처: math4ai css/base.css, js/viz/palette.js */
+  --color-background: #fcfaf7;
+  --color-foreground: #141312;
+  --color-primary: #141312;
+  --color-secondary: #66625e;
+  --color-muted: #8f8a84; /* ponytail: math4ai --faint(#b3b0ac)는 본문 대비 부족이라 한 단계 진하게 */
+  --color-border: #141312; /* 진한 테두리 유지, 색만 fg 톤 */
+  --color-surface: #ffffff;
+  --color-code: #f3f0ec;
+  --color-highlight: rgba(208, 172, 90, 0.3);
+  --color-accent: #3772bb;
+  --color-accent-soft: rgba(55, 114, 187, 0.1);
+  --color-block: var(--color-accent-soft);
+  --color-ok: #3b7349;
+  --color-warn: #7d6019;
+  --color-orange: #9e5520;
+  --color-bad: #b4513a;
+  --color-violet: #7a5ea8;
 }
 
 html.dark {
-  --color-background: #292929;
-  --color-foreground: #fbf9f5;
-  --color-primary: #fbf9f5;
-  --color-secondary: #c9c5bb;
-  --color-muted: #9e998d;
-  --color-border: #f5f5f5;
-  --color-surface: #2f2f2c;
+  --color-background: #131110;
+  --color-foreground: #f4f2f0;
+  --color-primary: #f4f2f0;
+  --color-secondary: #86827e;
+  --color-muted: #6b6864;
+  --color-border: #f4f2f0;
+  --color-surface: #1f1c1a;
+  --color-code: #1b1917;
+  --color-highlight: rgba(208, 172, 90, 0.25);
+  --color-accent: #69a1e8;
+  --color-accent-soft: rgba(105, 161, 232, 0.12);
+  --color-ok: #7fb48a;
+  --color-warn: #d0ac5a;
+  --color-orange: #e08a52;
+  --color-bad: #e07a5f;
+  --color-violet: #a991d6;
+  color-scheme: dark;
 }
 
 /* @layer base: 모든 페이지에 기본 적용되는 스타일 */
@@ -116,12 +135,10 @@ html.dark {
 
   /* ─── 포커스 (접근성) ─── */
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-neutral-400;
+    @apply outline-2 outline-offset-2 outline-accent;
   }
   ::selection {
-    background-color: var(
-      --color-highlight
-    ); /* @theme에 이미 정의해둔 노란색 */
+    background-color: var(--color-highlight);
     color: var(--color-primary);
   }
 }
@@ -229,7 +246,7 @@ html.dark {
   }
 
   .prose-custom a {
-    color: var(--color-primary);
+    color: var(--color-accent);
   }
 
   .prose-custom strong {
@@ -363,13 +380,13 @@ html.dark {
   .prose-custom pre[data-theme*=" "],
   .prose-custom pre[data-theme*=" "] span {
     color: var(--shiki-light);
-    background-color: var(--color-surface);
+    background-color: var(--color-code);
   }
 
   html.dark .prose-custom pre[data-theme*=" "],
   html.dark .prose-custom pre[data-theme*=" "] span {
     color: var(--shiki-dark);
-    background-color: var(--shiki-dark-bg, var(--color-surface));
+    background-color: var(--color-code);
   }
 
   .prose-custom :not(pre) > code {
@@ -427,42 +444,34 @@ html.dark {
 /*
  * ─── Blog: Quartz(TechBlog) 스타일 이식 ───
  * 원본: github.com/1ncarnati0n/TechBlog (quartz/styles/base.scss 등)
- * 블로그 레이아웃 루트의 .qz 가 있을 때만 적용된다. 팔레트는 quartz.config.ts 값 그대로.
+ * 블로그 레이아웃 루트의 .qz 가 있을 때만 적용된다. 변수 이름은 quartz.config.ts 그대로, 값은 math4ai 팔레트.
  */
 html:has(.qz) {
-  --light: #f1eee6;
-  --lightgray: #ffffff;
-  --gray: #aaaaaa;
-  --darkgray: #222222;
-  --dark: #111111;
-  --secondary: #000000;
-  --tertiary: #e5b8a9;
-  --highlight: #cbcadb;
-  --textHighlight: #eacfc1;
+  --light: var(--color-background);
+  --lightgray: var(--color-surface);
+  --gray: #a9a5a0;
+  --darkgray: #2b2927;
+  --dark: #141312;
+  --secondary: var(--color-accent);
+  --tertiary: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  --highlight: var(--color-accent-soft);
+  --textHighlight: var(--color-highlight);
   --headerFont: "Noto Sans KR", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --bodyFont: "Noto Serif KR", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, serif;
   --codeFont: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
 
   /* 사이트 공통 토큰도 같은 팔레트로 (헤더·그래프가 따라오도록) */
-  --color-background: var(--light);
   --color-foreground: var(--darkgray);
   --color-primary: var(--dark);
   --color-secondary: var(--darkgray);
   --color-muted: var(--gray);
   --color-border: var(--gray);
-  --color-surface: var(--lightgray);
 }
 
 html.dark:has(.qz) {
-  --light: #292929;
-  --lightgray: #000000;
-  --gray: #646464;
-  --darkgray: #d4d4d4;
-  --dark: #ffffff;
-  --secondary: #ffffff;
-  --tertiary: #e5b8a9;
-  --highlight: #cbcadb;
-  --textHighlight: #e5b8a96a;
+  --gray: #5b5854;
+  --darkgray: #dcd8d4;
+  --dark: #f4f2f0;
 }
 
 @layer components {
@@ -723,7 +732,7 @@ html.dark:has(.qz) {
     border-radius: 9px;
     overflow-x: auto;
     border: 1px solid var(--gray);
-    background-color: rgba(209, 209, 209, 0.09);
+    background-color: var(--color-code);
   }
   .qz-article pre > code {
     font-size: 0.85rem;
@@ -798,8 +807,8 @@ html.dark:has(.qz) {
 
   /* callouts.scss (아이콘 제외) */
   .qz-article .obsidian-callout {
-    --color: #448aff;
-    --border: #448aff44;
+    --color: var(--color-accent);
+    --border: color-mix(in srgb, var(--color) 27%, transparent);
     --bg: var(--lightgray);
     margin: 1rem 0;
     border: 1px solid var(--border);
@@ -815,14 +824,12 @@ html.dark:has(.qz) {
     font-weight: 600;
   }
   .qz-article .obsidian-callout-title + * { margin-top: 0; }
-  .qz-article .obsidian-callout[data-callout="abstract"] { --color: #00b0ff; --border: #00b0ff44; --bg: #00b0ff10; }
-  .qz-article .obsidian-callout:is([data-callout="info"], [data-callout="todo"]) { --color: #00b8d4; --border: #00b8d444; --bg: #00b8d410; }
-  .qz-article .obsidian-callout[data-callout="tip"] { --color: #00bfa5; --border: #00bfa544; --bg: #00bfa510; }
-  .qz-article .obsidian-callout[data-callout="success"] { --color: #09ad7a; --border: #09ad7144; --bg: #09ad7110; }
-  .qz-article .obsidian-callout[data-callout="question"] { --color: #dba642; --border: #dba64244; --bg: #dba64210; }
-  .qz-article .obsidian-callout[data-callout="warning"] { --color: #db8942; --border: #db894244; --bg: #db894210; }
-  .qz-article .obsidian-callout:is([data-callout="failure"], [data-callout="danger"], [data-callout="bug"]) { --color: #db4242; --border: #db424244; --bg: #db424210; }
-  .qz-article .obsidian-callout[data-callout="example"] { --color: #7a43b5; --border: #7a43b544; --bg: #7a43b510; }
+  .qz-article .obsidian-callout:is([data-callout="abstract"], [data-callout="info"], [data-callout="todo"]) { --bg: color-mix(in srgb, var(--color) 6%, transparent); }
+  .qz-article .obsidian-callout:is([data-callout="tip"], [data-callout="success"]) { --color: var(--color-ok); --bg: color-mix(in srgb, var(--color) 6%, transparent); }
+  .qz-article .obsidian-callout[data-callout="question"] { --color: var(--color-warn); --bg: color-mix(in srgb, var(--color) 6%, transparent); }
+  .qz-article .obsidian-callout[data-callout="warning"] { --color: var(--color-orange); --bg: color-mix(in srgb, var(--color) 6%, transparent); }
+  .qz-article .obsidian-callout:is([data-callout="failure"], [data-callout="danger"], [data-callout="bug"]) { --color: var(--color-bad); --bg: color-mix(in srgb, var(--color) 6%, transparent); }
+  .qz-article .obsidian-callout[data-callout="example"] { --color: var(--color-violet); --bg: color-mix(in srgb, var(--color) 6%, transparent); }
   .qz-article .obsidian-callout[data-callout="quote"] { --color: var(--gray); --border: var(--darkgray); }
 
   .qz-article .obsidian-embed-card {

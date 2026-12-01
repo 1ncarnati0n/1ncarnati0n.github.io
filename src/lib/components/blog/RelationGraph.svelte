@@ -82,9 +82,9 @@
 				.data(nodes)
 				.join('circle')
 				.attr('r', (d) => Math.max(3, Math.min(8, 3 + d.linkCount)))
-				.attr('fill', 'var(--color-primary)')
+				.attr('fill', 'var(--color-accent)')
 				.attr('fill-opacity', 0.8)
-				.attr('stroke', 'var(--color-bg)')
+				.attr('stroke', 'var(--color-background)')
 				.attr('stroke-width', 1)
 				.attr('cursor', 'pointer')
 				.on('click', (_event, d) => {

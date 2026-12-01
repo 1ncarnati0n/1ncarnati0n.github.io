@@ -1,0 +1,16 @@
+# 1ncarnati0n.github.io
+
+SvelteKit 2 + Svelte 5 + Tailwind 4, `adapter-static`으로 `out/`에 빌드해 GitHub Pages에 배포한다 (push main → 배포).
+
+## 규칙
+
+- Svelte 5 runes만 쓴다: `$props()`, `$state`, `$derived`, `$effect`, `onclick={...}`. `export let`, `$:`, `on:click`, `<slot>`은 쓰지 않는다.
+- 색은 `src/app.css`의 토큰(`--color-*`, Tailwind `bg-background`, `text-accent` 등)만 쓴다. 컴포넌트에 hex나 `neutral-*` 같은 팔레트 클래스를 하드코딩하지 않는다. 팔레트 출처는 math4ai 저장소의 `css/base.css`다.
+- 블로그 페이지(`.qz`)는 Quartz 변수(`--light`, `--gray`, `--secondary` 등)를 쓴다. 값은 `app.css`의 `html:has(.qz)` 블록에서 사이트 토큰으로 연결된다.
+- 글은 `contents/blog/`(Obsidian에서 작성), 포트폴리오는 `contents/works/<slug>.md`에 있다. 서버 런타임은 없다. 모든 라우트는 prerender된다.
+
+## 검증
+
+```sh
+pnpm check && pnpm test:run && pnpm build && pnpm check:out
+```
