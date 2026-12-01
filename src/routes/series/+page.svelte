@@ -20,8 +20,7 @@
 			{#each data.series as series (series.name)}
 				<a
 					href={resolve('/series/[series]', { series: series.name })}
-					class="block rounded border px-4 py-3 hover:opacity-70"
-					style:border-color="var(--color-border)"
+					class="card block px-3 py-2"
 				>
 					<span class="font-medium">{series.name}</span>
 					<span style:color="var(--color-secondary)">({series.count})</span>

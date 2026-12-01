@@ -18,10 +18,10 @@
 	</div>
 	<p>{data.work.description}</p>
 	<div class="mt-3 flex flex-wrap gap-2 text-xs">
-		<span>{data.work.status}</span>
-		<span>{data.work.category}</span>
+		<span class="tag">{data.work.status}</span>
+		<span class="tag">{data.work.category}</span>
 		{#each data.work.tools as tool (tool)}
-			<span>{tool}</span>
+			<span class="tag">{tool}</span>
 		{/each}
 	</div>
 	<div class="prose-custom mt-10">

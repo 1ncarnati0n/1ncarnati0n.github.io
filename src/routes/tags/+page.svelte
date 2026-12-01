@@ -20,8 +20,7 @@
 			{#each data.tags as tag (tag.name)}
 				<a
 					href={resolve('/tags/[tag]', { tag: tag.name })}
-					class="rounded-full border px-4 py-2 text-sm hover:opacity-70"
-					style:border-color="var(--color-border)"
+					class="tag"
 				>
 					#{tag.name} <span style:color="var(--color-secondary)">({tag.count})</span>
 				</a>

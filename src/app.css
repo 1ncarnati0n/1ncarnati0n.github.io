@@ -40,6 +40,11 @@
   --color-orange: #9e5520;
   --color-bad: #b4513a;
   --color-violet: #7a5ea8;
+  /* ely-gpui 역할: 컴포넌트(버튼·태그·nav)용. hover/active는 fg를 bg에 섞어 다크에서도 자동으로 맞는다 */
+  --color-line: #e6e3df;
+  --color-line-strong: color-mix(in srgb, var(--color-foreground) 22%, var(--color-background));
+  --color-hover: color-mix(in srgb, var(--color-foreground) 5%, var(--color-background));
+  --color-active: color-mix(in srgb, var(--color-foreground) 9%, var(--color-background));
 }
 
 html.dark {
@@ -58,6 +63,7 @@ html.dark {
   --color-orange: #e08a52;
   --color-bad: #e07a5f;
   --color-violet: #a991d6;
+  --color-line: #262422;
   color-scheme: dark;
 }
 
@@ -155,23 +161,48 @@ html.dark {
   }
 
   .btn {
-    @apply inline-flex items-center justify-center rounded-3xl
-      cursor-pointer font-medium
-      border border-neutral-600 dark:border-neutral-200
-      text-neutral-900 dark:text-neutral-100
-      transition-all duration-300 ease-in-out
-      hover:bg-neutral-900 hover:text-white hover:border-neutral-900
-      dark:hover:bg-neutral-100 dark:hover:text-neutral-900 dark:hover:border-neutral-100
-      disabled:opacity-30 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md
+      cursor-pointer font-medium whitespace-nowrap
+      border border-line bg-surface text-foreground
+      transition-colors duration-[120ms]
+      hover:bg-hover active:bg-active
+      focus-visible:outline-none focus-visible:border-accent
+      disabled:opacity-45 disabled:cursor-not-allowed;
   }
-  .btn-sm {
-    @apply px-3 py-1 text-xs;
+  .btn-sm { @apply h-6 px-2 text-[12px]; }
+  .btn-md { @apply h-7 px-3 text-[13px]; }
+  .btn-lg { @apply h-8 px-4 text-[14px]; }
+
+  /* 고스트 아이콘 버튼 (ely IconButton) */
+  .icon-btn {
+    @apply inline-flex size-7 items-center justify-center rounded-md
+      border border-transparent text-foreground
+      transition-colors duration-[120ms] hover:bg-hover active:bg-active
+      focus-visible:outline-none focus-visible:border-accent;
   }
-  .btn-md {
-    @apply px-5 py-2 text-sm;
+
+  /* 태그 (ely Tag): h24 · radius sm · hover 배경 */
+  .tag,
+  .qz-tags a {
+    @apply inline-flex h-6 items-center gap-1 rounded-sm px-2
+      bg-hover text-[12px] font-medium text-foreground
+      border border-transparent transition-colors duration-[120ms]
+      focus-visible:outline-none focus-visible:border-accent;
   }
-  .btn-lg {
-    @apply px-7 py-3 text-sm;
+  a.tag:hover,
+  .qz-tags a:hover { @apply bg-active; }
+
+  /* 카드 (ely Card): hairline, 그림자 없음 */
+  .card {
+    @apply rounded-lg border border-line bg-surface transition-colors duration-[120ms];
+  }
+  a.card:hover { @apply bg-hover; }
+
+  /* 입력창 (ely Input, lg) */
+  .input {
+    @apply h-8 w-full rounded-md border border-line-strong bg-surface px-4 text-[14px]
+      transition-colors duration-[120ms] placeholder:text-muted
+      focus-visible:outline-none focus-visible:border-accent;
   }
 
   .menu-item {
@@ -562,7 +593,6 @@ html.dark:has(.qz) {
   .qz-breadcrumbs {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
     /* 원본은 0.75rem이지만 부모 margin과 겹쳐(collapse) 사라진다 */
     margin-top: 0;
   }
@@ -570,18 +600,31 @@ html.dark:has(.qz) {
     display: flex;
     align-items: center;
   }
+  .qz-breadcrumbs {
+    gap: 2px;
+    font-family: var(--headerFont);
+    font-size: 12px;
+  }
   .qz-breadcrumbs a,
-  .qz-breadcrumbs span {
-    color: var(--secondary);
-    font-weight: 600;
+  .qz-breadcrumbs span:not(.qz-sep) {
+    display: inline-flex;
+    align-items: center;
+    height: 1.5rem;
+    padding: 0 6px;
+    border-radius: 6px;
+    color: var(--color-secondary);
+    transition: background-color 120ms, color 120ms;
   }
   .qz-breadcrumbs a:hover {
+    background: var(--color-hover);
     color: var(--dark);
-    text-decoration: underline;
+  }
+  .qz-breadcrumbs > div:last-child span {
+    color: var(--dark);
+    font-weight: 500;
   }
   .qz-breadcrumbs .qz-sep {
-    margin-left: 0.5rem;
-    font-weight: 400;
+    color: var(--color-muted);
   }
 
   .qz-title {
@@ -609,16 +652,6 @@ html.dark:has(.qz) {
     margin: 1rem 0;
     padding: 0;
     list-style: none;
-  }
-  .qz-tags a {
-    padding: 0.2rem 0.4rem;
-    margin: 0 0.1rem;
-    border-radius: 8px;
-    background-color: var(--highlight);
-    color: var(--secondary);
-    font-size: 0.9rem;
-    font-weight: 600;
-    line-height: 1.4rem;
   }
   .qz-tags a::before {
     content: "#";
@@ -700,7 +733,7 @@ html.dark:has(.qz) {
 
   .qz-article blockquote {
     margin: 1rem 0;
-    border-left: 3px solid var(--secondary);
+    border-left: 3px solid var(--dark);
     padding-left: 1rem;
   }
 
@@ -758,7 +791,7 @@ html.dark:has(.qz) {
   }
   .qz-article pre > code > [data-line][data-highlighted-line] {
     background-color: var(--highlight);
-    border-left: 3px solid var(--secondary);
+    border-left: 3px solid var(--dark);
   }
   .qz-article pre > code > [data-line]::before {
     content: counter(line);
@@ -855,14 +888,22 @@ html.dark:has(.qz) {
     cursor: pointer;
     text-align: left;
   }
-  .qz-panel-header > :is(h2, h3) {
-    font-size: 1rem;
+  .qz-panel-header > :is(h2, h3),
+  .qz-backlinks > h3,
+  .qz-graph > h3 {
+    font-family: var(--headerFont);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-secondary);
     margin: 0;
     display: inline-block;
   }
+  .qz-panel-header:hover > :is(h2, h3) { color: var(--dark); }
   .qz-fold {
-    margin-left: 0.5rem;
-    opacity: 0.8;
+    margin-left: 0.25rem;
+    width: 14px;
+    height: 14px;
+    color: var(--color-muted);
     transition: transform 0.3s ease;
   }
   .qz-panel-header.collapsed .qz-fold {
@@ -887,55 +928,52 @@ html.dark:has(.qz) {
     padding: 0;
     overscroll-behavior: contain;
   }
-  .qz-explorer-content li {
-    line-height: 1.6rem;
-  }
-  .qz-explorer-content li > a {
-    font-family: var(--headerFont);
-    font-weight: 400;
-    color: var(--dark);
-    opacity: 0.75;
-  }
-  .qz-explorer-content li > a:hover {
-    text-decoration: underline;
-  }
-  .qz-explorer-content li > a.active {
-    font-weight: 600;
-    opacity: 1;
-    text-decoration: underline;
-  }
-  .qz-explorer-content ul ul {
-    margin-left: 6px;
-    padding-left: 0.8rem;
-    border-left: 1px solid var(--darkgray);
-  }
+  /* 트리 행 (ely Tree row): h28 · radius sm · hover/active 배경 */
+  .qz-explorer-content li > a,
   .qz-folder {
     display: flex;
     align-items: center;
-    padding: 0;
-    background: transparent;
+    gap: 4px;
+    width: 100%;
+    min-height: 1.75rem;
+    padding: 0 8px;
     border: none;
+    border-radius: 4px;
+    background: transparent;
+    font-family: var(--headerFont);
+    font-size: 13px; /* ponytail: ely는 12px, 한글 가독성 때문에 13px */
+    font-weight: 400;
+    text-align: left;
+    color: var(--color-secondary);
+    text-decoration: none;
+    transition: background-color 120ms, color 120ms;
+  }
+  .qz-folder {
     cursor: pointer;
     user-select: none;
-    font-family: var(--headerFont);
-    font-size: 0.9rem;
-    font-weight: 400;
-    line-height: 1.5rem;
-    color: var(--secondary);
   }
+  .qz-explorer-content li > a:hover,
   .qz-folder:hover {
-    text-decoration: underline;
+    background: var(--color-hover);
+    color: var(--dark);
+  }
+  .qz-explorer-content li > a.active {
+    background: var(--color-active);
+    color: var(--dark);
+    font-weight: 500;
+  }
+  .qz-explorer-content ul ul {
+    margin-left: 14px;
+    padding-left: 4px;
+    border-left: 1px solid var(--color-line);
   }
   .qz-folder svg {
-    margin-right: 5px;
     flex-shrink: 0;
+    color: var(--color-muted);
     transition: transform 0.3s ease;
   }
   .qz-folder[aria-expanded="false"] svg {
     transform: rotate(-90deg);
-  }
-  .qz-folder:hover svg {
-    color: var(--gray);
   }
 
   .qz-toc {
@@ -953,28 +991,38 @@ html.dark:has(.qz) {
     overscroll-behavior: contain;
   }
   .qz-toc li > a {
+    display: block;
+    padding: 3px 8px;
+    border-radius: 6px;
     font-family: var(--headerFont);
-    font-size: 0.8rem;
-    font-weight: 400;
-    line-height: 1.6rem;
-    color: var(--dark);
-    opacity: 0.35;
-    transition: 0.5s ease opacity, 0.3s ease color;
+    font-size: 12px;
+    line-height: 1.4rem;
+    color: var(--color-muted);
+    transition: background-color 120ms, color 120ms;
   }
   .qz-toc li > a:hover {
-    text-decoration: underline;
+    background: var(--color-hover);
+    color: var(--dark);
   }
   .qz-toc li > a.in-view {
-    opacity: 0.75;
+    position: relative;
+    color: var(--dark);
+  }
+  /* ely Nav 활성 표시: 위아래 6px 들여 쓴 2px 막대 */
+  .qz-toc li > a.in-view::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--dark);
   }
 
   .qz-backlinks {
     display: flex;
     flex-direction: column;
-  }
-  .qz-backlinks > h3 {
-    font-size: 1rem;
-    margin: 0;
   }
   .qz-backlinks ul {
     list-style: none;
@@ -982,8 +1030,9 @@ html.dark:has(.qz) {
     margin: 0.5rem 0;
   }
   .qz-backlinks a {
-    font-weight: 600;
-    color: var(--secondary);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-secondary);
     line-height: 1.6rem;
   }
   .qz-backlinks a:hover {
@@ -991,17 +1040,13 @@ html.dark:has(.qz) {
     text-decoration: underline;
   }
 
-  .qz-graph > h3 {
-    font-size: 1rem;
-    margin: 0;
-  }
   .qz-graph svg {
     display: block;
     width: 100%;
     height: 250px;
     margin: 0.5em 0;
-    border-radius: 5px;
-    border: 1px solid var(--lightgray);
+    border-radius: 8px;
+    border: 1px solid var(--color-line);
   }
 
   /* ─── 목록 페이지 (listPage.scss) ─── */

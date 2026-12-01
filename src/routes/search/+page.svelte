@@ -69,8 +69,7 @@
 			bind:value={query}
 			type="search"
 			placeholder="Search posts"
-			class="w-full rounded border bg-transparent px-4 py-3"
-			style:border-color="var(--color-border)"
+			class="input"
 		/>
 	</label>
 
@@ -87,11 +86,7 @@
 							</time>
 						{/if}
 						{#each result.tags as tag (tag)}
-							<span
-								class="rounded-full px-2 py-0.5"
-								style:background-color="var(--color-surface)"
-								style:color="var(--color-secondary)"
-							>
+							<span class="tag">
 								#{tag}
 							</span>
 						{/each}

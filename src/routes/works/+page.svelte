@@ -21,9 +21,7 @@
 		<div class="mt-8 grid gap-6 md:grid-cols-2">
 			{#each data.works as work (work.slug)}
 				<article
-					class="rounded border p-5"
-					style:border-color="var(--color-border)"
-					style:background-color="var(--color-surface)"
+					class="card p-5"
 				>
 					<a href={resolve('/works/[slug]', { slug: work.slug })} class="block hover:opacity-70">
 						{#if work.cover}
@@ -32,10 +30,10 @@
 						<h2>{work.title}</h2>
 						<p>{work.description}</p>
 						<div class="mt-3 flex flex-wrap gap-2 text-xs">
-							<span>{work.status}</span>
-							<span>{work.category}</span>
+							<span class="tag">{work.status}</span>
+							<span class="tag">{work.category}</span>
 							{#each work.tools as tool (tool)}
-								<span>{tool}</span>
+								<span class="tag">{tool}</span>
 							{/each}
 						</div>
 					</a>

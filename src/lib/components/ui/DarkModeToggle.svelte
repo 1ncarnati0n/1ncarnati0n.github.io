@@ -5,12 +5,12 @@
 
 <button
 	onclick={theme.toggle}
-	class="p-2 rounded-lg hover:bg-foreground/5 transition-colors"
+	class="icon-btn"
 	aria-label={$theme === 'light' ? '다크 모드로 전환' : '라이트 모드로 전환'}
 >
 	{#if $theme === 'light'}
-		<Moon size={20} strokeWidth={1.5} />
+		<Moon size={16} strokeWidth={1.5} />
 	{:else}
-		<Sun size={20} strokeWidth={1.5} />
+		<Sun size={16} strokeWidth={1.5} />
 	{/if}
 </button>
