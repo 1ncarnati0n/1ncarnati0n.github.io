@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/stores';
 	import DarkModeToggle from '$lib/components/ui/DarkModeToggle.svelte';
+	import LogoMark from './LogoMark.svelte';
 
 	const navItems = [
 		{ route: '/blog', label: 'Tech Blog' },
@@ -37,9 +38,7 @@
 <!-- 헤더 바: 항상 최상단 -->
 <header class="fixed top-8 w-full z-100 px-9 flex items-center justify-between">
 	<!-- 좌: 로고 -->
-	<a href={resolve('/')} class="logo" onclick={() => (menuOpen = false)}>
-		1ncarnati0n
-	</a>
+	<LogoMark onclick={() => (menuOpen = false)} />
 
 	<!-- 우: Menu / Close 토글 -->
 	<button

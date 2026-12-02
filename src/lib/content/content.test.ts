@@ -4,7 +4,8 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import type { BlogPost } from '$lib/types/content'
-import { cleanMarkdownText, normalizeBlogPost } from './frontmatter'
+import { cleanMarkdownText, normalizeBlogPost, normalizeWorkProject } from './frontmatter'
+import { sortWorks } from './works'
 import { renderMarkdownWithHeadings } from './mdx'
 import { getWikiLinkReferences, resolveLinkedSlugs } from './references'
 import { createSearchDocument } from './search'
@@ -144,5 +145,29 @@ describe('content helpers', () => {
 
     expect(document).toMatchObject({ slug: 'search-post', tags: ['ai'], headings: ['Heading'] })
     expect(xmlEscape('<title>&"')).toBe('&lt;title&gt;&amp;&quot;')
+  })
+
+  it('reads works frontmatter, leaves unknown facts empty, and orders by number', async () => {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'works-'))
+    const write = (name: string, fm: string) =>
+      fs.writeFile(path.join(dir, name), `---\n${fm}\n---\n본문\n`)
+
+    try {
+      await write('b.md', 'slug: "b"\nnumber: 2\ntitle: B\ncategory: academic\ndrawings:\n  - { caption: Plan }')
+      await write('a.md', 'slug: "a"\nnumber: 1\ntitle: A\ncategory: professional')
+      const b = await normalizeWorkProject(path.join(dir, 'b.md'), ['b'])
+      const a = await normalizeWorkProject(path.join(dir, 'a.md'), ['a'])
+
+      expect(b?.drawings).toEqual([{ caption: 'Plan', ratio: '4/3', src: undefined }])
+      expect(a?.status).toBeUndefined()
+      expect(a?.date).toBeUndefined()
+      expect(sortWorks([b!, a!]).map((work) => work.slug)).toEqual(['a', 'b'])
+      expect(() => sortWorks([a!, { ...b!, number: 1 }])).toThrow(/겹친다/)
+
+      await write('bad.md', 'slug: "bad"\nnumber: 3\ntitle: Bad\ncategory: residential')
+      await expect(normalizeWorkProject(path.join(dir, 'bad.md'), ['bad'])).rejects.toThrow(/category/)
+    } finally {
+      await fs.rm(dir, { recursive: true })
+    }
   })
 })

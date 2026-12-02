@@ -22,7 +22,7 @@ pnpm check:out   # build 결과에 미해결 wikilink·draft 글이 없는지 �
 
 ## 포트폴리오 편집 (Works)
 
-`contents/works/<slug>.md`를 직접 편집하고, 이미지는 `static/images/works/<slug>/`에 넣는다.
+`contents/works/NN-<slug>.md`를 직접 편집한다. 필드는 `src/lib/types/content.ts`의 `WorksFrontmatter`를 따르고, `number`(목록 순서)와 `category`(`professional` | `academic` | `computational`)는 반드시 있어야 한다. 이미지는 `static/images/works/<slug>/`에 넣고 `cover`나 `visuals`/`drawings` 항목의 `src`에 경로를 적는다. `src`가 없으면 와이어프레임으로 그린다.
 
 로컬 `pnpm`이 dependency 재설치를 요구하면 현재 repo에서는 직접 실행도 가능하다.
 

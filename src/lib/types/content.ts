@@ -21,18 +21,38 @@ export interface BlogFrontmatter {
 /** Works(건축 및 기술 포트폴리오) frontmatter */
 export interface WorksFrontmatter {
   slug?: string
-  title: string
-  description: string
-  date: string
-  role: string            // "설계 담당" / "PM" 등
-  location?: string       // "서울 강남구"
-  status: 'completed' | 'in-progress' | 'concept'
-  tools: string[]         // ["Revit", "Rhino", "Grasshopper"]
-  cover: string
-  gallery?: string[]      // 이미지 경로 배열
-  category: string        // "residential" / "commercial" 등
-  area?: string           // "연면적 2,500㎡"
+  number: number          // 프로젝트 번호. 목록 순서이자 "01" 같은 표기
+  title: string           // 영문 제목
+  titleKo?: string        // 국문 제목
+  subtitle?: string       // 국문 부제 ("흘러내리는 벽")
+  description: string     // 목록·meta용 한 줄 설명
+  category: WorksCategory
+  date?: string           // 모르면 비워 둔다. 지어내지 않는다
+  period?: string         // "2019–2021" 같은 표기용 기간
+  location?: string
   client?: string
+  program?: string        // 용도
+  role?: string           // "팀장" / "팀원"
+  contributions?: string[]    // 역할 및 기여사항 (국문)
+  contributionsEn?: string[]  // 역할 및 기여사항 (영문)
+  status?: WorksStatus    // 모르면 비워 둔다
+  siteArea?: string       // 대지면적
+  area?: string           // 연면적
+  tools?: string[]
+  cover?: string          // 대표 이미지. 없으면 와이어프레임
+  visuals?: WorksFigure[]  // 사진·렌더링 자리
+  drawings?: WorksFigure[] // 도면 자리
+  textEn?: string         // 영문 소개글 (본문은 국문)
+}
+
+export type WorksCategory = 'professional' | 'academic' | 'computational'
+export type WorksStatus = 'completed' | 'in-progress' | 'concept'
+
+/** 이미지 한 칸. src가 없으면 와이어프레임으로 그린다 */
+export interface WorksFigure {
+  caption?: string
+  ratio: string           // CSS aspect-ratio 값 ("4/3")
+  src?: string
 }
 
 // ════════════════════════════════════════
@@ -68,14 +88,24 @@ export interface BlogPost extends BaseContent {
 /** Works 프로젝트 */
 export interface WorksProject extends BaseContent {
   type: 'works'
-  role: string
+  number: number
+  titleKo?: string
+  subtitle?: string
+  category: WorksCategory
+  period?: string
   location?: string
-  status: 'completed' | 'in-progress' | 'concept'
-  tools: string[]
-  gallery: string[]
-  category: string
-  area?: string
   client?: string
+  program?: string
+  role?: string
+  contributions: string[]
+  contributionsEn: string[]
+  status?: WorksStatus
+  siteArea?: string
+  area?: string
+  tools: string[]
+  visuals: WorksFigure[]
+  drawings: WorksFigure[]
+  textEn?: string
 }
 
 // ════════════════════════════════════════

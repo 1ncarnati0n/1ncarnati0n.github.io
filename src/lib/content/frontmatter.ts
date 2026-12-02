@@ -5,8 +5,11 @@ import type {
   BlogFrontmatter,
   BlogPost,
   Heading,
+  WorksCategory,
+  WorksFigure,
   WorksFrontmatter,
   WorksProject,
+  WorksStatus,
 } from '$lib/types/content'
 import { assertValidBlogSlug, normalizeBlogSlug } from './blog-slug'
 
@@ -163,6 +166,23 @@ export async function normalizeBlogPost(
   }
 }
 
+const WORKS_CATEGORIES: WorksCategory[] = ['professional', 'academic', 'computational']
+const WORKS_STATUSES: WorksStatus[] = ['completed', 'in-progress', 'concept']
+
+function normalizeWorksFigures(value: unknown, filePath: string): WorksFigure[] {
+  if (value === undefined || value === null) return []
+  if (!Array.isArray(value)) throw new Error(`${filePath}: visuals/drawings는 배열이어야 한다`)
+
+  return value.map((item) => {
+    const figure = (item ?? {}) as Record<string, unknown>
+    return {
+      caption: normalizeString(figure.caption),
+      ratio: normalizeString(figure.ratio) ?? '4/3',
+      src: normalizeString(figure.src),
+    }
+  })
+}
+
 export async function normalizeWorkProject(
   filePath: string,
   sourcePathParts: string[],
@@ -173,6 +193,16 @@ export async function normalizeWorkProject(
 
   if (fm.draft) return null
 
+  if (!Number.isInteger(fm.number) || (fm.number as number) < 1) {
+    throw new Error(`${filePath}: number는 1 이상의 정수여야 한다`)
+  }
+  if (!fm.category || !WORKS_CATEGORIES.includes(fm.category)) {
+    throw new Error(`${filePath}: category는 ${WORKS_CATEGORIES.join(' | ')} 중 하나여야 한다`)
+  }
+  if (fm.status !== undefined && !WORKS_STATUSES.includes(fm.status)) {
+    throw new Error(`${filePath}: status는 ${WORKS_STATUSES.join(' | ')} 중 하나여야 한다`)
+  }
+
   const fileName = sourcePathParts[sourcePathParts.length - 1] || 'Untitled'
   const slug = typeof fm.slug === 'string'
     ? assertValidBlogSlug(fm.slug, filePath)
@@ -182,21 +212,31 @@ export async function normalizeWorkProject(
   return {
     type: 'works',
     slug,
+    number: fm.number as number,
     sourcePathParts: sourcePathParts.slice(0, -1),
     sourceFileName: fileName,
     title,
+    titleKo: normalizeString(fm.titleKo),
+    subtitle: normalizeString(fm.subtitle),
     description: fm.description || extractDescription(content, title),
+    category: fm.category,
     date: fm.date ? new Date(fm.date) : undefined,
+    period: normalizeString(fm.period),
     cover: normalizeString(fm.cover),
     readingTime: Math.ceil(content.split(/\s+/).length / 200),
     content,
-    role: normalizeString(fm.role) || '',
     location: normalizeString(fm.location),
-    status: fm.status || 'concept',
-    tools: normalizeStringArray(fm.tools),
-    gallery: normalizeStringArray(fm.gallery),
-    category: normalizeString(fm.category) || 'portfolio',
-    area: normalizeString(fm.area),
     client: normalizeString(fm.client),
+    program: normalizeString(fm.program),
+    role: normalizeString(fm.role),
+    contributions: normalizeStringArray(fm.contributions),
+    contributionsEn: normalizeStringArray(fm.contributionsEn),
+    status: fm.status,
+    siteArea: normalizeString(fm.siteArea),
+    area: normalizeString(fm.area),
+    tools: normalizeStringArray(fm.tools),
+    visuals: normalizeWorksFigures(fm.visuals, filePath),
+    drawings: normalizeWorksFigures(fm.drawings, filePath),
+    textEn: normalizeString(fm.textEn),
   }
 }
