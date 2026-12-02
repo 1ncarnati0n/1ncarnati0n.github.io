@@ -27,7 +27,6 @@ export async function GET() {
 		urlEntry('/series/'),
 		urlEntry('/search/'),
 		urlEntry('/works/'),
-		urlEntry('/about/'),
 		...posts.map((post) => urlEntry(`/blog/${post.slug}/`, post.updated ?? post.date)),
 		...tags.map((tag) => urlEntry(`/tags/${encodeURIComponent(tag.name)}/`)),
 		...series.map((item) => urlEntry(`/series/${encodeURIComponent(item.name)}/`)),

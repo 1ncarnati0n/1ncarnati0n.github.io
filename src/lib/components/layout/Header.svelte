@@ -9,7 +9,6 @@
 		{ route: '/blog', label: 'Tech Blog' },
 		{ route: '/search', label: 'Search' },
 		{ route: '/works', label: 'Works' },
-		{ route: '/about', label: 'About' },
 	] as const;
 
 	function getActiveNavItem(pathname: string) {

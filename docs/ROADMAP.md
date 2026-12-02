@@ -37,7 +37,7 @@
 | 블로그 목록/상세, 태그, 시리즈 | ✅ | `src/routes/blog`, `tags`, `series` |
 | 마크다운 렌더, Shiki, KaTeX, TOC | ✅ | `src/lib/content/mdx.ts` |
 | RSS, sitemap, robots | ✅ | `feed.xml`, `sitemap.xml`, `robots.txt` 라우트 |
-| 홈/소개/작업 페이지 | 🟡 | `about/+page.svelte`는 8줄짜리 껍데기 → 소개 내용 작성 |
+| 홈/작업 페이지 | ✅ | 홈은 Tech Blog · Works · Math4ai 버튼. 소개(`/about`)·컴포넌트 시연(`/design`) 페이지는 삭제 |
 | 태그 실데이터 | ⬜ | 55개 글 모두 `tags` 비어 있음 → `/tags/` 빈 화면 |
 | description 실데이터 | 🟡 | 본문 앞 180자 자동 추출 중 |
 | `01 Vector` 날짜 | ⬜ | `contents/blog/Math/Linear Algebra/01 Vector.md` 볼트 원본 없음 → 사용자가 날짜 제공 |
