@@ -5,6 +5,8 @@
 	interface Props {
 		children: Snippet;
 		size?: 'sm' | 'md' | 'lg';
+		/** pill: 메인 네비용 필 버튼(.btn-pill). size는 무시된다 */
+		variant?: 'default' | 'pill';
 		href?: string;
 		external?: boolean;
 		onclick?: () => void;
@@ -15,6 +17,7 @@
 	let {
 		children,
 		size = 'md',
+		variant = 'default',
 		href,
 		external = false,
 		onclick,
@@ -22,7 +25,9 @@
 		class: className = '',
 	}: Props = $props();
 
-	let classes = $derived(`btn btn-${size} ${className}`);
+	let classes = $derived(
+		`${variant === 'pill' ? 'btn-pill' : `btn btn-${size}`} ${className}`.trim(),
+	);
 </script>
 
 {#if href}

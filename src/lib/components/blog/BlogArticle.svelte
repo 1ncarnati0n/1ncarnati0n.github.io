@@ -17,7 +17,7 @@
 	let articleClassName = $derived(['qz-article', ...cssClasses].join(' ').trim());
 </script>
 
-<div class="qz-center">
+<div class="qz-center qz-center--article">
 	<nav class="qz-breadcrumbs" aria-label="breadcrumbs">
 		<div><a href={resolve('/blog')}>Home</a><span class="qz-sep">❯</span></div>
 		{#each pathParts as part, i (i)}

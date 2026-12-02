@@ -173,6 +173,18 @@ html.dark {
   .btn-md { @apply h-7 px-3 text-[13px]; }
   .btn-lg { @apply h-8 px-4 text-[14px]; }
 
+  /* 필 버튼: 메인 네비. herzogdemeuron.com .btn(secondary) 참조.
+     ely 컨트롤 규격(h28 · radius 6)의 예외 — 크기는 글자(em)를 따르고 hover/active는 반전 */
+  .btn-pill {
+    @apply inline-flex items-center gap-[0.3em] rounded-[1em] px-[1em] py-[0.5em]
+      cursor-pointer leading-none whitespace-nowrap
+      bg-active text-foreground font-title text-[1.15rem] tracking-[-0.03em]
+      transition-colors duration-[150ms] ease-out
+      hover:bg-foreground hover:text-background
+      active:bg-foreground active:text-background
+      focus-visible:outline-none focus-visible:bg-foreground focus-visible:text-background;
+  }
+
   /* 고스트 아이콘 버튼 (ely IconButton) */
   .icon-btn {
     @apply inline-flex size-7 items-center justify-center rounded-md
@@ -476,6 +488,33 @@ html.dark {
  * 원본: github.com/1ncarnati0n/TechBlog (quartz/styles/base.scss 등)
  * 블로그 레이아웃 루트의 .qz 가 있을 때만 적용된다. 변수 이름은 quartz.config.ts 그대로, 값은 math4ai 팔레트.
  */
+/*
+ * ─── 블로그 글 본문 글꼴 ───
+ * 한글·공백·문장부호는 마루부리, 영문자·숫자만 JetBrains Mono.
+ * JetBrains Mono를 그냥 앞에 두면 공백·문장부호까지 고정폭이 되어 단어 간격이 벌어진다.
+ * 그래서 영문자·숫자 unicode-range로 묶은 별도 family("JBM Letters")를 만든다.
+ */
+@font-face {
+  font-family: "MaruBuri";
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2) format("woff2");
+}
+@font-face {
+  font-family: "MaruBuri";
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2) format("woff2");
+}
+@font-face {
+  font-family: "JBM Letters";
+  font-weight: 100 800;
+  font-display: swap;
+  /* Google Fonts JetBrains Mono(가변) latin 파일. app.html이 불러오는 것과 같은 파일이라 캐시를 공유한다 */
+  src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2) format("woff2");
+  unicode-range: U+0030-0039, U+0041-005A, U+0061-007A;
+}
+
 html:has(.qz) {
   --light: var(--color-background);
   --lightgray: var(--color-surface);
@@ -489,6 +528,7 @@ html:has(.qz) {
   --headerFont: "Noto Sans KR", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --bodyFont: "Noto Serif KR", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, serif;
   --codeFont: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  --articleFont: "JBM Letters", "MaruBuri", var(--bodyFont);
 
   /* 사이트 공통 토큰도 같은 팔레트로 (헤더·그래프가 따라오도록) */
   --color-foreground: var(--darkgray);
@@ -579,6 +619,30 @@ html.dark:has(.qz) {
   }
   .qz-center p {
     margin: 1rem 0;
+  }
+
+  /* ─── 글 본문 읽기 타이포 ───
+     본문 17px(모바일 16px) · 행간 1.75 · 문단 간격 1.25em · 폭 40em(한글 ~40자).
+     브레드크럼·제목·본문을 같은 680px 열로 묶어 양쪽 사이드바 사이 가운데에 둔다 */
+  .qz-center--article {
+    justify-self: center;
+    width: 100%;
+    max-width: 680px;
+  }
+  .qz-article {
+    font-size: 17px;
+    max-width: 40em;
+  }
+  .qz-center .qz-article :is(p, li) {
+    font-family: var(--articleFont);
+    font-size: 1em;
+    line-height: 1.75;
+  }
+  .qz-center .qz-article p {
+    margin: 1.25em 0;
+  }
+  @media (max-width: 800px) {
+    .qz-article { font-size: 16px; }
   }
 
   .qz :is(h1, h2, h3, h4, h5, h6) {
