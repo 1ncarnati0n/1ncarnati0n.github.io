@@ -34,8 +34,10 @@
 	}}
 />
 
-<!-- 헤더 바: 항상 최상단 -->
-<header class="fixed top-8 w-full z-100 px-9 flex items-center justify-between">
+<!-- 헤더 바: 항상 최상단. 전체 폭 띠가 아래 가운데 제목을 덮지 않게 띠는 클릭을 통과시키고 자식만 받는다 -->
+<header
+	class="fixed top-8 w-full z-100 px-9 flex items-center justify-between pointer-events-none *:pointer-events-auto"
+>
 	<!-- 좌: 로고 -->
 	<LogoMark onclick={() => (menuOpen = false)} />
 
