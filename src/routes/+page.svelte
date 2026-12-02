@@ -10,10 +10,9 @@
 <!-- 네비게이션 버튼 -->
 <section>
 	<div class="flex gap-4 justify-center">
-		<Button href="/blog" size="sm">Blog</Button>
+		<Button href="/blog" size="sm">Tech Blog</Button>
 		<Button href="/works" size="sm">Works</Button>
-		<Button href="/about" size="sm">About</Button>
-		<Button href="/design" size="sm">design</Button>
+		<Button href="https://1ncarnati0n.github.io/math4ai/" external size="sm">Math4ai</Button>
 	</div>
 </section>
 
