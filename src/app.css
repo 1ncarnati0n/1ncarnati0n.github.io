@@ -178,7 +178,7 @@ html.dark {
   .btn-pill {
     @apply inline-flex items-center gap-[0.3em] rounded-[1em] px-[1em] py-[0.5em]
       cursor-pointer leading-none whitespace-nowrap
-      bg-active text-foreground font-title text-[1.15rem] tracking-[-0.03em]
+      bg-active text-foreground font-mono font-bold text-[1.15rem]
       transition-colors duration-[120ms]
       hover:bg-foreground hover:text-background
       active:bg-foreground active:text-background
